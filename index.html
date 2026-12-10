@@ -1,66 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Jewel Paints - Dynamic Website</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap"
-            rel="stylesheet">
-        <link rel="stylesheet" href="css/styles.css">
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Jewel Paints | Home</title>
+        <!--<link rel="stylesheet" href="/src/css/styles.css" /> -->
+        <script src="/src/main.js" type="module"></script>
     </head>
 
     <body>
+        <header class="divider" id="main-header"></header>
 
-        <header>
-            <div class="container">
-                <div class="logo">Jewel Paints</div>
-                <nav>
-                    <a data-view="home">Home</a>
-                    <a data-view="quote" onclick="goToQuote()">Get Quote</a>
-                    <a data-view="dashboard" id="dashLink" style="display:none">Dashboard</a>
-                    <a id="authLink" href="#">Login / Sign Up</a>
-                </nav>
-            </div>
-        </header>
-
-        <main>
-            <!-- HOME -->
+        <main class="divider">
+            <!-- HOME VIEW (Sleep Outside structure) -->
             <section id="view-home" class="view active">
                 <div class="hero">
-                    <h1>Paint Your Space, Perfectly Calculated</h1>
-                    <p>Estimate paint needs, get instant quotes, and track orders — all from the comfort of your home.
-                    </p>
-                    <button class="btn secondary" onclick="goToQuote()" style="margin-top:1rem;">Get a Quick
-                        Quote</button>
+                    <img src="/images/banner-sm.jpg" srcset="/images/banner-sm.jpg 500w, /images/banner.jpg"
+                        alt="A freshly painted living room with warm natural light" />
+                    <div class="logo logo--square">
+                        <img src="/images/paint-roller.svg" alt="Jewel Paints roller logo" />
+                        <div>Jewel<span class="highlight">Paints</span></div>
+                    </div>
+                    <div class="mission">
+                        <p>
+                            Our mission is to make paint estimation effortless — calculate
+                            your paint needs, get an instant quote, and order online from the
+                            comfort of your home.
+                        </p>
+                    </div>
                 </div>
-                <div class="about">
-                    <h2>About Jewel Paints</h2>
-                    <p>We help homeowners, DIY enthusiasts, and contractors calculate paint requirements accurately.
-                        Enter your room dimensions, choose your products, and receive a quote instantly. Order online
-                        and track delivery every step of the way.</p>
-                </div>
-                <div class="card">
-                    <h2>Top Products</h2>
-                    <div id="productGrid" class="product-grid"></div>
-                </div>
+
+                <section class="products">
+                    <h2>Paint Categories</h2>
+                    <div class="product-category">
+                        <a href="#" data-view="quote" data-category="interior">
+                            <figure>
+                                <img src="/images/category-interior.svg" alt="Interior paint icon" width="50"
+                                    height="50" />
+                                <figcaption>Interior</figcaption>
+                            </figure>
+                        </a>
+                        <a href="#" data-view="quote" data-category="exterior">
+                            <figure>
+                                <img src="/images/category-exterior.svg" alt="Exterior paint icon" width="50"
+                                    height="50" />
+                                <figcaption>Exterior</figcaption>
+                            </figure>
+                        </a>
+                        <a href="#" data-view="quote" data-category="interior">
+                            <figure>
+                                <img src="/images/category-primers.svg" alt="Primers and undercoats icon" width="50"
+                                    height="50" />
+                                <figcaption>Primers</figcaption>
+                            </figure>
+                        </a>
+                        <a href="#" data-view="quote" data-category="exterior">
+                            <figure>
+                                <img src="/images/category-accessories.svg" alt="Painting accessories icon" width="50"
+                                    height="50" />
+                                <figcaption>Accessories</figcaption>
+                            </figure>
+                        </a>
+                    </div>
+                </section>
             </section>
 
-            <!-- LOGIN / SIGNUP -->
+            <!-- LOGIN / SIGNUP VIEW -->
             <section id="view-login" class="view">
                 <div class="card" style="max-width:480px;margin:2rem auto;">
                     <h2 id="authTitle">Login</h2>
                     <form id="authForm">
                         <div id="nameField" style="display:none;">
                             <label>Full Name</label>
-                            <input type="text" id="authName" placeholder="Your name">
+                            <input type="text" id="authName" placeholder="Your name" />
                         </div>
                         <label>Email</label>
-                        <input type="email" id="authEmail" placeholder="you@example.com" required>
+                        <input type="email" id="authEmail" placeholder="you@example.com" required />
                         <label>Password</label>
-                        <input type="password" id="authPassword" placeholder="••••••••" required>
+                        <input type="password" id="authPassword" placeholder="••••••••" required />
                         <button type="submit" class="btn primary" id="authSubmit" style="width:100%;">Login</button>
                         <p style="margin-top:1rem;text-align:center;">
                             <a href="#" id="toggleAuth" style="color:var(--primary);">Need an account? Sign up</a>
@@ -69,7 +87,7 @@
                 </div>
             </section>
 
-            <!-- QUOTE WIZARD -->
+            <!-- QUOTE WIZARD VIEW -->
             <section id="view-quote" class="view">
                 <div class="card">
                     <h2>Get a Quote</h2>
@@ -80,10 +98,9 @@
                         <span class="step" data-step="4">4. Summary</span>
                     </div>
 
-                    <!-- STEP 1 -->
                     <div id="quoteStep1" class="quote-step">
                         <label>Customer Name</label>
-                        <input id="qCustomerName" placeholder="Your name">
+                        <input id="qCustomerName" placeholder="Your name" />
                         <div id="roomGroups"></div>
                         <button type="button" class="btn small" id="addRoomBtn">+ Add another room type</button>
                         <button type="button" class="btn small" id="saveProjectBtn" style="margin-left:0.5rem;">Save
@@ -93,9 +110,8 @@
                         </div>
                     </div>
 
-                    <!-- STEP 2 -->
                     <div id="quoteStep2" class="quote-step" style="display:none;">
-                        <h3>Doors, Windows & Openings</h3>
+                        <h3>Doors, Windows &amp; Openings</h3>
                         <div id="openingsList"></div>
                         <button type="button" class="btn small" id="addOpeningBtn">+ Add another opening</button>
                         <div class="actions">
@@ -104,7 +120,6 @@
                         </div>
                     </div>
 
-                    <!-- STEP 3 -->
                     <div id="quoteStep3" class="quote-step" style="display:none;">
                         <h3>Paint Selection</h3>
                         <label>Category</label>
@@ -121,7 +136,7 @@
                         <label>Product Line</label>
                         <select id="qProduct"></select>
                         <label>Number of Coats</label>
-                        <input type="number" id="qCoats" value="2" min="1" max="3">
+                        <input type="number" id="qCoats" value="2" min="1" max="3" />
                         <div id="calcResult" class="calc-box"></div>
                         <div id="weatherAdvisory" class="advisory"></div>
                         <button type="button" class="btn small" id="suggestColorsBtn">Suggest Color Scheme</button>
@@ -132,7 +147,6 @@
                         </div>
                     </div>
 
-                    <!-- STEP 4 -->
                     <div id="quoteStep4" class="quote-step" style="display:none;">
                         <h3>Your Quote</h3>
                         <div id="quoteSummary"></div>
@@ -144,7 +158,7 @@
                 </div>
             </section>
 
-            <!-- DASHBOARD -->
+            <!-- DASHBOARD VIEW -->
             <section id="view-dashboard" class="view">
                 <h2>Account Dashboard</h2>
                 <div class="dashboard-grid">
@@ -163,7 +177,7 @@
                 </div>
             </section>
 
-            <!-- TRACKING -->
+            <!-- TRACKING VIEW -->
             <section id="view-tracking" class="view">
                 <div class="card">
                     <h2>Order Tracking</h2>
@@ -175,21 +189,7 @@
             </section>
         </main>
 
-        <footer>
-            <p>Jewel Paints &copy; 2026 — Dynamic Website Prototype</p>
-        </footer>
-
-        <script src="js/data.js"></script>
-        <script src="js/storage.js"></script>
-        <script src="js/state.js"></script>
-        <script src="js/navigation.js"></script>
-        <script src="js/auth.js"></script>
-        <script src="js/calculator.js"></script>
-        <script src="js/api.js"></script>
-        <script src="js/quote.js"></script>
-        <script src="js/orders.js"></script>
-        <script src="js/dashboard.js"></script>
-        <script src="js/app.js"></script>
+        <footer id="main-footer"></footer>
     </body>
 
 </html>
