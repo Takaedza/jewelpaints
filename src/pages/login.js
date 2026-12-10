@@ -1,4 +1,4 @@
-import '../shell.js';
-import { initAuthPage } from '../modules/auth.js';
+import "../shell.js";
+import { initAuthPage } from "../modules/auth.js";
 
 initAuthPage();

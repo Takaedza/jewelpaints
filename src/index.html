@@ -1,65 +1,63 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jewel Paints | Home</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/pages/home.js" type="module"></script>
+  </head>
 
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Jewel Paints | Home</title>
-        <link rel="stylesheet" href="/css/styles.css" />
-        <script src="/pages/home.js" type="module"></script>
-    </head>
+  <body>
+    <header class="divider" id="main-header"></header>
 
-    <body>
-        <header class="divider" id="main-header"></header>
+    <main class="divider">
+      <div class="hero">
+        <div class="mission">
+          <p>
+            Our mission is to make paint estimation effortless — calculate your
+            paint needs, get an instant quote, and order online from the comfort
+            of your home.
+          </p>
+        </div>
+      </div>
 
-        <main class="divider">
-            <div class="hero">
-                <div class="mission">
-                    <p>
-                        Our mission is to make paint estimation effortless — calculate your
-                        paint needs, get an instant quote, and order online from the comfort
-                        of your home.
-                    </p>
-                </div>
-            </div>
+      <section class="products">
+        <h2>Paint Categories</h2>
+        <div class="product-category">
+          <a href="/quote/?category=interior">
+            <figure>
+              <span class="category-icon" aria-hidden="true">IN</span>
+              <figcaption>Interior</figcaption>
+            </figure>
+          </a>
+          <a href="/quote/?category=exterior">
+            <figure>
+              <span class="category-icon" aria-hidden="true">EX</span>
+              <figcaption>Exterior</figcaption>
+            </figure>
+          </a>
+          <a href="/quote/?category=interior&amp;finish=matte">
+            <figure>
+              <span class="category-icon" aria-hidden="true">PR</span>
+              <figcaption>Primers</figcaption>
+            </figure>
+          </a>
+          <a href="/quote/?category=exterior&amp;finish=gloss">
+            <figure>
+              <span class="category-icon" aria-hidden="true">AC</span>
+              <figcaption>Accessories</figcaption>
+            </figure>
+          </a>
+        </div>
+      </section>
 
-            <section class="products">
-                <h2>Paint Categories</h2>
-                <div class="product-category">
-                    <a href="/quote/?category=interior">
-                        <figure>
-                            <span class="category-icon" aria-hidden="true">IN</span>
-                            <figcaption>Interior</figcaption>
-                        </figure>
-                    </a>
-                    <a href="/quote/?category=exterior">
-                        <figure>
-                            <span class="category-icon" aria-hidden="true">EX</span>
-                            <figcaption>Exterior</figcaption>
-                        </figure>
-                    </a>
-                    <a href="/quote/?category=interior&amp;finish=matte">
-                        <figure>
-                            <span class="category-icon" aria-hidden="true">PR</span>
-                            <figcaption>Primers</figcaption>
-                        </figure>
-                    </a>
-                    <a href="/quote/?category=exterior&amp;finish=gloss">
-                        <figure>
-                            <span class="category-icon" aria-hidden="true">AC</span>
-                            <figcaption>Accessories</figcaption>
-                        </figure>
-                    </a>
-                </div>
-            </section>
+      <section class="card top-products">
+        <h2>Top Products</h2>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+    </main>
 
-            <section class="card top-products">
-                <h2>Top Products</h2>
-                <div id="productGrid" class="product-grid"></div>
-            </section>
-        </main>
-
-        <footer id="main-footer"></footer>
-    </body>
-
+    <footer id="main-footer"></footer>
+  </body>
 </html>

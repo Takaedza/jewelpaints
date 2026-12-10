@@ -1,1 +1,1 @@
-export { PRODUCTS } from './product.js';
+export { PRODUCTS } from "./product.js";

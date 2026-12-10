@@ -1,1 +1,1 @@
-export { updateHeaderAuth, initAuthPage } from '../pages/auth.js';
+export { updateHeaderAuth, initAuthPage } from "../pages/auth.js";

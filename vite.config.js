@@ -13,6 +13,7 @@ export default defineConfig({
         quote: resolve(__dirname, "src/quote/index.html"),
         dashboard: resolve(__dirname, "src/dashboard/index.html"),
         tracking: resolve(__dirname, "src/tracking/index.html"),
+        products: resolve(__dirname, "src/products/index.html"),
       },
     },
   },
