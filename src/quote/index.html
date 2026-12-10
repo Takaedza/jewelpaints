@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Jewel Paints | Get a Quote</title>
+        <link rel="stylesheet" href="/css/styles.css" />
+        <script src="/pages/quote.js" type="module"></script>
+    </head>
+
+    <body>
+        <header class="divider" id="main-header"></header>
+
+        <main class="divider">
+            <div class="card quote-card">
+                <h2>Get a Quote</h2>
+                <div class="stepper" id="stepper">
+                    <span class="step active" data-step="1">1. Rooms</span>
+                    <span class="step" data-step="2">2. Openings</span>
+                    <span class="step" data-step="3">3. Paint</span>
+                    <span class="step" data-step="4">4. Summary</span>
+                </div>
+
+                <div id="quoteStep1" class="quote-step">
+                    <label>Customer Name</label>
+                    <input id="qCustomerName" placeholder="Your name" />
+                    <div id="roomGroups"></div>
+                    <button type="button" class="btn small" id="addRoomBtn">+ Add another room type</button>
+                    <button type="button" class="btn small" id="saveProjectBtn">Save
+                        Project</button>
+                    <div class="actions">
+                        <button type="button" class="btn primary" id="toStep2">Next</button>
+                    </div>
+                </div>
+
+                <div id="quoteStep2" class="quote-step" style="display:none;">
+                    <h3>Doors, Windows &amp; Openings</h3>
+                    <div id="openingsList"></div>
+                    <button type="button" class="btn small" id="addOpeningBtn">+ Add another opening</button>
+                    <div class="actions">
+                        <button type="button" class="btn" id="backToStep1">Back</button>
+                        <button type="button" class="btn primary" id="toStep3">Next</button>
+                    </div>
+                </div>
+
+                <div id="quoteStep3" class="quote-step" style="display:none;">
+                    <h3>Paint Selection</h3>
+                    <label>Category</label>
+                    <select id="qCategory">
+                        <option value="interior">Interior</option>
+                        <option value="exterior">Exterior</option>
+                    </select>
+                    <label>Finish</label>
+                    <select id="qFinish">
+                        <option value="matte">Matte</option>
+                        <option value="gloss">Gloss</option>
+                        <option value="satin">Satin</option>
+                    </select>
+                    <label>Product Line</label>
+                    <select id="qProduct"></select>
+                    <label>Number of Coats</label>
+                    <input type="number" id="qCoats" value="2" min="1" max="3" />
+                    <div id="calcResult" class="calc-box"></div>
+                    <div id="weatherAdvisory" class="advisory"></div>
+                    <button type="button" class="btn small" id="suggestColorsBtn">Suggest Color Scheme</button>
+                    <div id="colorSwatches" class="swatches"></div>
+                    <div class="actions">
+                        <button type="button" class="btn" id="backToStep2">Back</button>
+                        <button type="button" class="btn primary" id="generateQuoteBtn">Generate Quote</button>
+                    </div>
+                </div>
+
+                <div id="quoteStep4" class="quote-step" style="display:none;">
+                    <h3>Your Quote</h3>
+                    <div id="quoteSummary"></div>
+                    <div class="actions">
+                        <button type="button" class="btn" id="backToStep3">Back</button>
+                        <button type="button" class="btn primary" id="proceedPaymentBtn">Proceed to Payment</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer id="main-footer"></footer>
+    </body>
+
+</html>

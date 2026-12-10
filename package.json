@@ -4,7 +4,7 @@
     "private": true,
     "type": "module",
     "description": "Jewel Paints is a web application that allows users to explore and purchase a wide range of high-quality paints for various artistic and decorative purposes. The application provides an intuitive interface for browsing paint colors, viewing product details, and making purchases online.",
-    "main": "src/main.js",
+    "main": "src/js/main.js",
     "scripts": {
         "dev": "vite",
         "start": "vite",
