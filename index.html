@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Jewel Paints - Dynamic Website</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+
+    <body>
+
+        <header>
+            <div class="container">
+                <div class="logo">Jewel Paints</div>
+                <nav>
+                    <a data-view="home">Home</a>
+                    <a data-view="quote" onclick="goToQuote()">Get Quote</a>
+                    <a data-view="dashboard" id="dashLink" style="display:none">Dashboard</a>
+                    <a id="authLink" href="#">Login / Sign Up</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- HOME -->
+            <section id="view-home" class="view active">
+                <div class="hero">
+                    <h1>Paint Your Space, Perfectly Calculated</h1>
+                    <p>Estimate paint needs, get instant quotes, and track orders — all from the comfort of your home.
+                    </p>
+                    <button class="btn secondary" onclick="goToQuote()" style="margin-top:1rem;">Get a Quick
+                        Quote</button>
+                </div>
+                <div class="about">
+                    <h2>About Jewel Paints</h2>
+                    <p>We help homeowners, DIY enthusiasts, and contractors calculate paint requirements accurately.
+                        Enter your room dimensions, choose your products, and receive a quote instantly. Order online
+                        and track delivery every step of the way.</p>
+                </div>
+                <div class="card">
+                    <h2>Top Products</h2>
+                    <div id="productGrid" class="product-grid"></div>
+                </div>
+            </section>
+
+            <!-- LOGIN / SIGNUP -->
+            <section id="view-login" class="view">
+                <div class="card" style="max-width:480px;margin:2rem auto;">
+                    <h2 id="authTitle">Login</h2>
+                    <form id="authForm">
+                        <div id="nameField" style="display:none;">
+                            <label>Full Name</label>
+                            <input type="text" id="authName" placeholder="Your name">
+                        </div>
+                        <label>Email</label>
+                        <input type="email" id="authEmail" placeholder="you@example.com" required>
+                        <label>Password</label>
+                        <input type="password" id="authPassword" placeholder="••••••••" required>
+                        <button type="submit" class="btn primary" id="authSubmit" style="width:100%;">Login</button>
+                        <p style="margin-top:1rem;text-align:center;">
+                            <a href="#" id="toggleAuth" style="color:var(--primary);">Need an account? Sign up</a>
+                        </p>
+                    </form>
+                </div>
+            </section>
+
+            <!-- QUOTE WIZARD -->
+            <section id="view-quote" class="view">
+                <div class="card">
+                    <h2>Get a Quote</h2>
+                    <div class="stepper" id="stepper">
+                        <span class="step active" data-step="1">1. Rooms</span>
+                        <span class="step" data-step="2">2. Openings</span>
+                        <span class="step" data-step="3">3. Paint</span>
+                        <span class="step" data-step="4">4. Summary</span>
+                    </div>
+
+                    <!-- STEP 1 -->
+                    <div id="quoteStep1" class="quote-step">
+                        <label>Customer Name</label>
+                        <input id="qCustomerName" placeholder="Your name">
+                        <div id="roomGroups"></div>
+                        <button type="button" class="btn small" id="addRoomBtn">+ Add another room type</button>
+                        <button type="button" class="btn small" id="saveProjectBtn" style="margin-left:0.5rem;">Save
+                            Project</button>
+                        <div class="actions">
+                            <button type="button" class="btn primary" id="toStep2">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2 -->
+                    <div id="quoteStep2" class="quote-step" style="display:none;">
+                        <h3>Doors, Windows & Openings</h3>
+                        <div id="openingsList"></div>
+                        <button type="button" class="btn small" id="addOpeningBtn">+ Add another opening</button>
+                        <div class="actions">
+                            <button type="button" class="btn" id="backToStep1">Back</button>
+                            <button type="button" class="btn primary" id="toStep3">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3 -->
+                    <div id="quoteStep3" class="quote-step" style="display:none;">
+                        <h3>Paint Selection</h3>
+                        <label>Category</label>
+                        <select id="qCategory">
+                            <option value="interior">Interior</option>
+                            <option value="exterior">Exterior</option>
+                        </select>
+                        <label>Finish</label>
+                        <select id="qFinish">
+                            <option value="matte">Matte</option>
+                            <option value="gloss">Gloss</option>
+                            <option value="satin">Satin</option>
+                        </select>
+                        <label>Product Line</label>
+                        <select id="qProduct"></select>
+                        <label>Number of Coats</label>
+                        <input type="number" id="qCoats" value="2" min="1" max="3">
+                        <div id="calcResult" class="calc-box"></div>
+                        <div id="weatherAdvisory" class="advisory"></div>
+                        <button type="button" class="btn small" id="suggestColorsBtn">Suggest Color Scheme</button>
+                        <div id="colorSwatches" class="swatches"></div>
+                        <div class="actions">
+                            <button type="button" class="btn" id="backToStep2">Back</button>
+                            <button type="button" class="btn primary" id="generateQuoteBtn">Generate Quote</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4 -->
+                    <div id="quoteStep4" class="quote-step" style="display:none;">
+                        <h3>Your Quote</h3>
+                        <div id="quoteSummary"></div>
+                        <div class="actions">
+                            <button type="button" class="btn" id="backToStep3">Back</button>
+                            <button type="button" class="btn primary" id="proceedPaymentBtn">Proceed to Payment</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DASHBOARD -->
+            <section id="view-dashboard" class="view">
+                <h2>Account Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Saved Projects</h3>
+                        <div id="savedProjects"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Past Quotes</h3>
+                        <div id="pastQuotes"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Order History</h3>
+                        <div id="orderHistory"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRACKING -->
+            <section id="view-tracking" class="view">
+                <div class="card">
+                    <h2>Order Tracking</h2>
+                    <div id="trackingInfo"></div>
+                    <div id="timeline" class="timeline"></div>
+                    <button class="btn primary" id="advanceStatusBtn" style="margin-top:1rem;">Simulate Next
+                        Status</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Jewel Paints &copy; 2026 — Dynamic Website Prototype</p>
+        </footer>
+
+        <script src="js/data.js"></script>
+        <script src="js/storage.js"></script>
+        <script src="js/state.js"></script>
+        <script src="js/navigation.js"></script>
+        <script src="js/auth.js"></script>
+        <script src="js/calculator.js"></script>
+        <script src="js/api.js"></script>
+        <script src="js/quote.js"></script>
+        <script src="js/orders.js"></script>
+        <script src="js/dashboard.js"></script>
+        <script src="js/app.js"></script>
+    </body>
+
+</html>
