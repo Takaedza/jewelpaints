@@ -12,3 +12,12 @@ This browser-only feature does not write to a server-side file.
 ```bash
 npm install
 npm run dev       # http://localhost:5173
+```
+
+## Deploying to Render
+
+Connect this repository to Render and create a Blueprint. Render will use
+`render.yaml` to install dependencies, build the Vite app, and run the Node
+server that serves the generated pages. The app's interactive features run in
+the browser, and its data is stored in that browser's `localStorage`; this
+deployment does not add a server-side API or shared database.
