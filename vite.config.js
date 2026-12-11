@@ -1,5 +1,8 @@
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const srcDirectory = fileURLToPath(new URL("./src/", import.meta.url));
 
 export default defineConfig({
   root: "src",
@@ -8,12 +11,12 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        home: resolve(__dirname, "src/index.html"),
-        login: resolve(__dirname, "src/login/index.html"),
-        quote: resolve(__dirname, "src/quote/index.html"),
-        dashboard: resolve(__dirname, "src/dashboard/index.html"),
-        tracking: resolve(__dirname, "src/tracking/index.html"),
-        products: resolve(__dirname, "src/products/index.html"),
+        home: resolve(srcDirectory, "index.html"),
+        login: resolve(srcDirectory, "login/index.html"),
+        quote: resolve(srcDirectory, "quote/index.html"),
+        dashboard: resolve(srcDirectory, "dashboard/index.html"),
+        tracking: resolve(srcDirectory, "tracking/index.html"),
+        products: resolve(srcDirectory, "products/index.html"),
       },
     },
   },

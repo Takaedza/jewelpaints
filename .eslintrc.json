@@ -10,7 +10,7 @@
     "ecmaVersion": "latest",
     "sourceType": "module"
   },
-  "ignorePatterns": ["dist/", "node_modules/", "js/"],
+  "ignorePatterns": ["dist/", "node_modules/"],
   "overrides": [
     {
       "files": ["server.js"],

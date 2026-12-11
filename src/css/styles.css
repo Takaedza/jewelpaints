@@ -61,9 +61,13 @@ h4 {
   font-weight: 700;
   font-size: 1.4rem;
 }
-#main-header .logo img {
-  width: 40px;
-  height: 40px;
+#main-header .logo .logo-img {
+  width: 150px;
+  max-width: 150px;
+  min-width: 150px;
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28));
 }
 #main-header .logo a {
   color: var(--white);
@@ -124,8 +128,23 @@ h4 {
   background: var(--primary);
   color: var(--white);
   text-align: center;
-  padding: 1.5rem;
-  margin-top: 2rem;
+  padding: 0.5rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+#main-footer .container,
+footer .container {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+#main-footer p,
+footer p {
+  margin: 0;
+  white-space: nowrap;
 }
 
 .logo-img {
@@ -652,7 +671,7 @@ footer {
   background: var(--primary);
   color: rgba(255, 255, 255, 0.78);
   text-align: center;
-  padding: 20px 24px;
+  padding: 8px 24px;
 }
 
 footer .container {
@@ -662,9 +681,10 @@ footer .container {
 
 footer .footer-moto {
   display: block;
-  width: min(220px, 60%);
+  width: 150px;
+  max-width: 150px;
   height: auto;
-  margin: 0 auto 10px;
+  margin: 0;
 }
 
 @media (max-width: 900px) {
@@ -687,6 +707,29 @@ footer .footer-moto {
 }
 
 @media (max-width: 680px) {
+  #main-header .logo .logo-img,
+  .logo-img {
+    width: 96px;
+    max-width: 96px;
+    min-width: 96px;
+    height: 96px;
+  }
+  #main-footer,
+  footer {
+    padding: 6px 12px;
+  }
+  #main-footer .container,
+  footer .container {
+    min-height: 52px;
+    gap: 0.5rem;
+  }
+  footer .footer-moto {
+    width: 120px;
+  }
+  #main-footer p,
+  footer p {
+    font-size: 0.82rem;
+  }
   header .container {
     min-height: 64px;
     padding: 12px 16px;
