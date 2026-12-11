@@ -10,7 +10,7 @@ import {
   renderQuoteSummary,
 } from "../modules/quote.js";
 import { recalcQuote } from "../modules/calculator.js";
-import { suggestColors } from "../modules/api.js";
+import { checkWeatherAdvisory, suggestColors } from "../modules/api.js";
 import { proceedPayment } from "../modules/orders.js";
 
 const params = new URLSearchParams(window.location.search);
@@ -57,6 +57,7 @@ renderRooms();
 renderOpenings();
 populateProductSelect();
 recalcQuote();
+checkWeatherAdvisory(document.getElementById("weatherCity").value);
 
 if (state.calculatedQuote) {
   renderQuoteSummary(state.calculatedQuote);
@@ -124,3 +125,6 @@ document.getElementById("qCoats").addEventListener("input", recalcQuote);
 document
   .getElementById("suggestColorsBtn")
   .addEventListener("click", suggestColors);
+document.getElementById("checkWeatherBtn").addEventListener("click", () => {
+  checkWeatherAdvisory(document.getElementById("weatherCity").value);
+});

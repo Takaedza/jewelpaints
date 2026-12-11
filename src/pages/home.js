@@ -15,15 +15,17 @@ if (grid) {
     .map(
       (p) => `
     <div class="product-card">
-      <div class="product-image-frame">
-        <img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy">
+      <div class="product-card-inner">
+        <div class="product-image-frame">
+          <img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy">
+        </div>
+        <h4>${p.name}</h4>
+        <p>${p.category} · ${p.finishLabel}</p>
+        <p>Coverage: ${p.coverageLabel}</p>
+        <p>Pack sizes: ${p.packSize.join(", ")}</p>
+        <p>Quality: ${p.quality}</p>
+        <p><strong>${p.priceLabel}</strong></p>
       </div>
-      <h4>${p.name}</h4>
-      <p>${p.category} · ${p.finishLabel}</p>
-      <p>Coverage: ${p.coverageLabel}</p>
-      <p>Pack sizes: ${p.packSize.join(", ")}</p>
-      <p>Quality: ${p.quality}</p>
-      <p><strong>${p.priceLabel}</strong></p>
     </div>
   `,
     )
