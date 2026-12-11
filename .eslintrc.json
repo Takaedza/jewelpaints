@@ -11,6 +11,19 @@
     "sourceType": "module"
   },
   "ignorePatterns": ["dist/", "node_modules/", "js/"],
+  "overrides": [
+    {
+      "files": ["server.js"],
+      "rules": {
+        "no-console": [
+          1,
+          {
+            "allow": ["error", "log"]
+          }
+        ]
+      }
+    }
+  ],
   "rules": {
     "no-unused-vars": [
       1,
